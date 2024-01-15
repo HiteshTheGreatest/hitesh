@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const Container = '<div>'
+---
+
+<Layout title="404 - hvlxh" page="home">
+	<div id="wrapper" class="text-center text-white">
+        <p class="font-bold text-5xl pb-2">404 // Not Found</p>
+        <p class="items-center"><code id="whatPage" class="bg-black/[50%] p-1 rounded-md"></code> page doesn't exists.</p>
+    </div>
+</Layout>
+
+<style is:global>
+    div#wrapper {
+        position: absolute;
+        top:  50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+    }
+
+    body {
+        background: rgba(0, 0, 0, 0.95);
+    }
+</style>
+
+<script>
+    const element = document.getElementById('whatPage')
+    const node = document.createTextNode(location.pathname)
+
+    element?.appendChild(node)
+</script>

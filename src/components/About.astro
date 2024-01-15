@@ -1,0 +1,60 @@
+<div id="title" class="center">
+    <div>
+        <h1 class="anime pl-10 font-bold text-5xl text-white own-hidden">Hello, I'm <span class="text-yellow-300">Hitesh</span>.</h1>
+    <p class="anime pl-11 font-light text-sm text-white/70 own-hidden">Full Stack, Software Developer</p>
+
+    <p class="anime mt-5  pl-11 font-light text-md w-1/2 text-white/50 own-hidden">I'm an full stack developer located in Tamil Nadu, India. I make websites and Command User Interface or CLI stuffs</p>
+    </div>
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('own-show')
+            } else {
+                entry.target.classList.remove('own-show')
+            }
+        }
+    })
+    const hiddenElements = document.querySelectorAll('.own-hidden')
+    hiddenElements.forEach((el) => observer.observe(el))
+</script>
+
+<style>
+    .center {
+        position: absolute;
+        top:  50%;
+        left: 35%;
+        transform: translate(-50%,-50%);
+    }
+
+    .own-hidden {
+        opacity: 0;
+        transition: all 1s;
+        transform: translateX(-50%);
+    }
+
+    .own-show {
+        opacity: 1;
+        transform: translateX(0%);
+    }
+    
+    .anime:nth-child(1) {
+        transition-delay: 100ms;
+    }
+    
+    .anime:nth-child(2) {
+        transition-delay: 350ms;
+    }
+
+    .anime:nth-child(3) {
+        transition-delay: 500ms;
+    }
+
+    @media(prefers-reduced-motion) {
+        .own-hidden {
+            transition: none;
+        }
+    }
+</style>

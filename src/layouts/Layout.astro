@@ -1,13 +1,16 @@
 ---
 interface Props {
 	title: string;
+	page: 'home' | 'projects' | 'skills'
 }
 
-const { title } = Astro.props;
+const { title, page } = Astro.props;
+
+import Navbar from '../components/Navbar.tsx';
 ---
 
 <!doctype html>
-<html lang="en" class="bg-gradient-to-r from-black/90 to-black/90">
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Personal website for hitesh-can-code" />
@@ -17,7 +20,8 @@ const { title } = Astro.props;
 
 		<title>{title}</title>
 	</head>
-	<body>
+	<body class="mx-3 bg-black/95 scroll-smooth">
+		<Navbar active={page} client:visible />
 		<slot />
 	</body>
 </html>
