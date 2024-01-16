@@ -12,8 +12,8 @@ export default function Navbar({ active }: Props) {
   
 
   return (
-    <div className="absolute w-[98%]">
-      <nav className="flex justify-between px-4 py-3 text-white/80 bg-black/30 items-center rounded-b-lg">
+    <div className="absolute w-full">
+      <nav className="flex justify-between px-4 py-2 text-white/80 bg-black/30 items-center border-b-2 border-white/20">
         <h1 className="font-thin text-3xl" id="home">
           <a href="/">hvlxh</a>
         </h1>
