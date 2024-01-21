@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect } from "preact/hooks"
 
 interface Props {
   active: "home" | "projects" | "skills";
@@ -8,8 +8,7 @@ export default function Navbar({ active }: Props) {
   useEffect(() => {
     const element = document.getElementById(active);
     element?.classList.add("text-white");
-  }, [])
-  
+  }, []);
 
   return (
     <div className="fixed w-full">
@@ -18,7 +17,7 @@ export default function Navbar({ active }: Props) {
           <a href="/">hvlxh</a>
         </h1>
         <ul className="inline-flex">
-          <li className="pr-5" id="projects">
+          <li className="pr-8" id="projects">
             <a href="/projects">Projects</a>
           </li>
           <li>
