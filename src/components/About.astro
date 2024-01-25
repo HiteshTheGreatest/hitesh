@@ -1,89 +1,119 @@
 ---
-import { Icon } from 'astro-icon/components'
+import { Icon } from "astro-icon/components";
+
+const Container = "div";
+const Title = "h1";
+const Subtitle = "p";
+const Paragraph = "p";
+const Link = "a";
 ---
 
-<div id="title" class="center text-center">
-    <div>
-        <h1 class="anime sm:pl-10 font-bold sm:text-5xl text-3xl text-white own-hidden">Hello, I'm <span class="text-yellow-300">Hitesh</span>!</h1>
-        <p class="anime sm:pl-11 font-light text-sm text-white/70 own-hidden">Full Stack, Software Developer</p>
+<Container id="title" class="center text-center">
+  <Container>
+    <Title
+      class="anime sm:pl-10 font-bold sm:text-5xl text-3xl text-white own-hidden"
+    >
+      Hello, I'm <span class="text-yellow-300">Hitesh</span>!
+    </Title>
+    <Subtitle
+      class="anime sm:pl-11 font-light text-sm text-white/70 own-hidden"
+    >
+      Full Stack, Software Developer
+    </Subtitle>
 
-        <p class="anime mt-5 sm:pl-11 font-light text-md text-white/50 own-hidden">I'm an full stack developer located in Tamil Nadu, India. I make websites and Command User Interface or CLI stuffs</p>
-    </div>
+    <Paragraph
+      class="anime mt-5 sm:pl-11 font-light text-md text-white/50 own-hidden"
+    >
+      I'm an full stack developer located in Tamil Nadu, India. I make websites
+      and Command User Interface or CLI stuffs
+    </Paragraph>
+  </Container>
 
-    <div id="socials" class="inline-flex sm:pl-11 mt-5">
-        <a class="logo own-hidden" href="https://github.com/hitesh-can-code">
-            <Icon name="bi:github" class="text-white/80 hover:text-white w-9 h-9" />
-        </a>
-        <a class="logo own-hidden" href="https://discord.com/users/879776205660880926">
-            <Icon name="bi:discord" class="text-white/80 hover:text-white w-9 h-9 ml-5" />
-        </a>
-        <a class="logo own-hidden" href="mailto:monsta22019@gmail.com">
-            <Icon name="bi:envelope-fill" class="text-white/80 hover:text-white w-9 h-9 ml-5" />
-        </a>
-    </div>
-</div>
+  <Container id="socials" class="inline-flex sm:pl-11 mt-5">
+    <Link class="logo own-hidden" href="https://github.com/hitesh-can-code">
+      <Icon name="bi:github" class="text-white/80 hover:text-white w-9 h-9" />
+    </Link>
+
+    <Link
+      class="logo own-hidden"
+      href="https://discord.com/users/879776205660880926"
+    >
+      <Icon
+        name="bi:discord"
+        class="text-white/80 hover:text-white w-9 h-9 ml-5"
+      />
+    </Link>
+
+    <Link class="logo own-hidden" href="mailto:monsta22019@gmail.com">
+      <Icon
+        name="bi:envelope-fill"
+        class="text-white/80 hover:text-white w-9 h-9 ml-5"
+      />
+    </Link>
+  </Container>
+</Container>
 
 <script>
-    const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('own-show')
-            } else {
-                entry.target.classList.remove('own-show')
-            }
-        }
-    })
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("own-show");
+      } else {
+        entry.target.classList.remove("own-show");
+      }
+    }
+  });
 
-    const hiddenElements = document.querySelectorAll('.own-hidden')
-    hiddenElements.forEach((el) => observer.observe(el))
+  const hiddenElements = document.querySelectorAll(".own-hidden");
+  hiddenElements.forEach((el) => observer.observe(el));
 </script>
 
 <style>
-    .center {
-        position: absolute;
-        top:  50%;
-        left: 50%;
-        transform: translate(-50%,-50%);
-    }
+  .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 
-    .logo:nth-child(1) {
-        transition-delay: 100ms;
-    }
+  .logo:nth-child(1) {
+    transition-delay: 100ms;
+  }
 
-    .logo:nth-child(2) {
-        transition-delay: 200ms;
-    }
+  .logo:nth-child(2) {
+    transition-delay: 200ms;
+  }
 
-    .logo:nth-child(3) {
-        transition-delay: 300ms;
-    }
+  .logo:nth-child(3) {
+    transition-delay: 300ms;
+  }
 
+  .own-hidden {
+    opacity: 0;
+    transition: all 1s;
+    transform: translateX(-50%);
+  }
+
+  .own-show {
+    opacity: 1;
+    transform: translateX(0%);
+  }
+
+  .anime:nth-child(1) {
+    transition-delay: 100ms;
+  }
+
+  .anime:nth-child(2) {
+    transition-delay: 350ms;
+  }
+
+  .anime:nth-child(3) {
+    transition-delay: 500ms;
+  }
+
+  @media (prefers-reduced-motion) {
     .own-hidden {
-        opacity: 0;
-        transition: all 1s;
-        transform: translateX(-50%);
+      transition: none;
     }
-
-    .own-show {
-        opacity: 1;
-        transform: translateX(0%);
-    }
-    
-    .anime:nth-child(1) {
-        transition-delay: 100ms;
-    }
-    
-    .anime:nth-child(2) {
-        transition-delay: 350ms;
-    }
-
-    .anime:nth-child(3) {
-        transition-delay: 500ms;
-    }
-
-    @media(prefers-reduced-motion) {
-        .own-hidden {
-            transition: none;
-        }
-    }
+  }
 </style>

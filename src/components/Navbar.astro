@@ -1,0 +1,32 @@
+---
+interface Props {
+	active: 'home' | 'skills'
+}
+
+const Container = 'div'
+const Nav = 'nav'
+
+const Title = 'h1'
+const Link = 'a'
+
+const Unordered = 'ul'
+const List = 'li'
+---
+
+<Container class="fixed w-full">
+    <Nav class="flex justify-between px-4 py-2 text-white/80 bg-black/80 items-center border-b-2 border-white/20">
+        <Title class="font-thin text-3xl" id="home">
+          <Link href="/">hvlxh</Link>
+        </Title>
+        <Unordered class="inline-flex">
+          <List class="hover:text-white duration-200" id="skills">
+            <Link href="/skills">Skills</Link>
+          </List>
+        </Unordered>
+    </Nav>
+</Container>
+
+<script>
+    const element = document.getElementById(Astro.props.active);
+    element?.classList.add("text-white");
+</script>

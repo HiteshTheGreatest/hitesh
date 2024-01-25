@@ -1,12 +1,12 @@
 ---
 interface Props {
 	title: string;
-	page: 'home' | 'projects' | 'skills'
+	page: 'home' | 'skills'
 }
 
 const { title, page } = Astro.props;
 
-import Navbar from '../components/Navbar.tsx';
+import Navbar from '../components/Navbar.astro';
 ---
 
 <!doctype html>
@@ -20,8 +20,8 @@ import Navbar from '../components/Navbar.tsx';
 
 		<title>{title}</title>
 	</head>
-	<body class="bg-black/95 scroll-smooth">
-		<Navbar active={page} client:visible />
+	<body class="bg-black/95 scroll-smooth select-none">
+		<Navbar active={page} />
 		<slot />
 	</body>
 </html>
