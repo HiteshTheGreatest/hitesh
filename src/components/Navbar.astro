@@ -1,8 +1,4 @@
 ---
-interface Props {
-	active: 'home' | 'skills'
-}
-
 const Container = 'div'
 const Nav = 'nav'
 
@@ -25,8 +21,3 @@ const List = 'li'
         </Unordered>
     </Nav>
 </Container>
-
-<script>
-    const element = document.getElementById(Astro.props.active);
-    element?.classList.add("text-white");
-</script>
